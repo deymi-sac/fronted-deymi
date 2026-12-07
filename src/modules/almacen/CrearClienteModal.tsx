@@ -11,7 +11,7 @@ export function CrearClienteModal({ onClose }: { onClose: () => void }) {
   const [ruc, setRuc] = useState("");
   const [tarifa, setTarifa] = useState("");
   const [vencimiento, setVencimiento] = useState("");
-  const [aplicaDiasLibres, setAplicaDiasLibres] = useState(true);
+  const [aplicaDiasLibres, setAplicaDiasLibres] = useState(false);
   const [observaciones, setObservaciones] = useState("");
   const [error, setError] = useState<string | null>(null);
 
