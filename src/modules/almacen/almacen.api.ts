@@ -71,6 +71,7 @@ export interface ClienteAlmacen {
   ruc: string | null;
   tarifa_mensual_m2: string | null;
   fecha_vencimiento_contrato: string | null;
+  aplica_dias_libres: boolean;
   estado: "Activo" | "Archivado";
   observaciones: string | null;
   creado_en: string;
@@ -85,6 +86,7 @@ export interface CrearClientePayload {
   ruc?: string;
   tarifa_mensual_m2?: number;
   fecha_vencimiento_contrato?: string;
+  aplica_dias_libres?: boolean;
   observaciones?: string;
 }
 

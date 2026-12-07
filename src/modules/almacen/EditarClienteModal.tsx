@@ -15,6 +15,7 @@ export function EditarClienteModal({ cliente, onClose }: { cliente: ClienteAlmac
   const [ruc, setRuc] = useState(cliente.ruc ?? "");
   const [tarifa, setTarifa] = useState(cliente.tarifa_mensual_m2 ?? "");
   const [vencimiento, setVencimiento] = useState(cliente.fecha_vencimiento_contrato?.slice(0, 10) ?? "");
+  const [aplicaDiasLibres, setAplicaDiasLibres] = useState(cliente.aplica_dias_libres);
   const [observaciones, setObservaciones] = useState(cliente.observaciones ?? "");
   const [error, setError] = useState<string | null>(null);
 
@@ -32,6 +33,7 @@ export function EditarClienteModal({ cliente, onClose }: { cliente: ClienteAlmac
           ruc: ruc.trim() || undefined,
           tarifa_mensual_m2: tarifa ? Number(tarifa) : undefined,
           fecha_vencimiento_contrato: vencimiento || undefined,
+          aplica_dias_libres: aplicaDiasLibres,
           observaciones: observaciones.trim() || undefined,
         },
       },
@@ -100,6 +102,11 @@ export function EditarClienteModal({ cliente, onClose }: { cliente: ClienteAlmac
               <input type="date" value={vencimiento} onChange={(e) => setVencimiento(e.target.value)} className={inputClass} />
             </Campo>
           </div>
+          <label className="flex items-center gap-2 text-sm text-slate-600">
+            <input type="checkbox" checked={aplicaDiasLibres} onChange={(e) => setAplicaDiasLibres(e.target.checked)} />
+            Tiene 21 días libres por cada ingreso en contenedor
+          </label>
+
           <Campo label="Observaciones">
             <textarea value={observaciones} onChange={(e) => setObservaciones(e.target.value)} className={`${inputClass} h-20 resize-none`} />
           </Campo>

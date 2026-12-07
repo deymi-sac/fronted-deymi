@@ -11,6 +11,7 @@ export function CrearClienteModal({ onClose }: { onClose: () => void }) {
   const [ruc, setRuc] = useState("");
   const [tarifa, setTarifa] = useState("");
   const [vencimiento, setVencimiento] = useState("");
+  const [aplicaDiasLibres, setAplicaDiasLibres] = useState(true);
   const [observaciones, setObservaciones] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -27,6 +28,7 @@ export function CrearClienteModal({ onClose }: { onClose: () => void }) {
         ruc: ruc.trim() || undefined,
         tarifa_mensual_m2: tarifa ? Number(tarifa) : undefined,
         fecha_vencimiento_contrato: vencimiento || undefined,
+        aplica_dias_libres: aplicaDiasLibres,
         observaciones: observaciones.trim() || undefined,
       },
       {
@@ -79,6 +81,11 @@ export function CrearClienteModal({ onClose }: { onClose: () => void }) {
               <input type="date" value={vencimiento} onChange={(e) => setVencimiento(e.target.value)} className={inputClass} />
             </Campo>
           </div>
+
+          <label className="flex items-center gap-2 text-sm text-slate-600">
+            <input type="checkbox" checked={aplicaDiasLibres} onChange={(e) => setAplicaDiasLibres(e.target.checked)} />
+            Tiene 21 días libres por cada ingreso en contenedor
+          </label>
 
           <Campo label="Observaciones">
             <textarea

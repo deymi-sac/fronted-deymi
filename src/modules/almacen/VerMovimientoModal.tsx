@@ -61,7 +61,7 @@ export function VerMovimientoModal({ movimiento, onClose }: { movimiento: Movimi
             <Campo label="Días libres de cobro">
               {movimiento.dias_libres
                 ? `Hasta el ${formatearFecha(fechaMasDias(movimiento.fecha, movimiento.dias_libres - 1))} · cobro desde el ${formatearFecha(fechaMasDias(movimiento.fecha, movimiento.dias_libres))}`
-                : "Sin días libres (ingreso anterior a la regla)"}
+                : "Sin días libres: se cobra desde el ingreso"}
             </Campo>
           )}
           {movimiento.tipo === "Salida" && movimiento.id_movimiento_origen && (

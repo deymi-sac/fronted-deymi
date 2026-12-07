@@ -305,9 +305,12 @@ export function RegistrarMovimientoModal({
   // forma de saber eso y antes se contaba por error la cantidad de cajas como si fueran pallets.
   const necesitaPalletsOcupados = tipo === "Ingreso" && unidadMedida !== "Pallet";
 
-  // Un ingreso de contenedor tiene 21 días libres de cobro y exige su N° de contenedor. Un ingreso
+  // Los 21 días libres se configuran por cliente.
+  const clienteSinDiasLibres = clientes?.find((c) => c.id_cliente_almacen === idCliente)?.aplica_dias_libres === false;
+
+  // Un ingreso de contenedor exige su N° de contenedor y puede tener 21 días libres de cobro. Un ingreso
   // anterior a esa regla (sin días libres) que se edita sin cambiar su tipo no lo exige ni cambia.
-  const ingresoAnteriorALaRegla = editando && movimientoEditar!.tipo === "Ingreso" && movimientoEditar!.modo === "Contenedor" && movimientoEditar!.dias_libres == null;
+  const ingresoAnteriorALaRegla = !clienteSinDiasLibres && editando && movimientoEditar!.tipo === "Ingreso" && movimientoEditar!.modo === "Contenedor" && movimientoEditar!.dias_libres == null;
   const requiereNumContenedor =
     tipo === "Ingreso" && modo === "Contenedor" && !(ingresoAnteriorALaRegla && movimientoEditar!.modo === modo);
   const cambiaTipoDeIngreso = editando && tipo === "Ingreso" && movimientoEditar!.tipo === "Ingreso" && modo !== movimientoEditar!.modo;
@@ -564,7 +567,12 @@ export function RegistrarMovimientoModal({
                   </button>
                 </div>
                 {modo === "" && <p className="mt-1.5 text-xs text-slate-400">Elige una opción: define si el ingreso tiene días libres de cobro.</p>}
-                {modo === "Contenedor" && !ingresoAnteriorALaRegla && (
+                {modo === "Contenedor" && clienteSinDiasLibres && (
+                  <p className="mt-1.5 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-500">
+                    Este cliente no tiene días libres: se cobra desde el día de ingreso.
+                  </p>
+                )}
+                {modo === "Contenedor" && !clienteSinDiasLibres && !ingresoAnteriorALaRegla && (
                   <p className="mt-1.5 rounded-lg bg-blue-50 px-3 py-2 text-xs text-blue-800">
                     Ingreso de contenedor: <b>21 días libres</b>. No se factura el día de ingreso ni hasta el día 21; el cobro empieza el{" "}
                     <b>{formatearFecha(fechaMasDias(fecha, 21))}</b>. Si sale antes, no se cobra nada.
